@@ -73,8 +73,7 @@ def _sum_outstanding(extra_filters=None):
     filters = {"docstatus": 1, "is_return": 0, "outstanding_amount": [">", 0]}
     if extra_filters:
         filters.update(extra_filters)
-    rows = frappe.get_all("Sales Invoice", filters=filters, fields=["sum(outstanding_amount) as total"])
-    return flt(rows[0].total) if rows else 0
+    return flt(frappe.qb.sum("Sales Invoice", "outstanding_amount", filters=filters))
 
 
 def _collected_totals(today_date, request_names=None):
